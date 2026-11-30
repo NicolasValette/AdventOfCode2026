@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Toolbox\Toolbox\Toolbox.csproj" />
+  </ItemGroup>
+
 </Project>
