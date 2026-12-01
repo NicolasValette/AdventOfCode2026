@@ -6,16 +6,18 @@ namespace AdventOfCode2025
 {
     internal class Program
     {
+        private const string INPUTPATH = "E:\\Dev\\git\\Source\\Repos\\AdventOfCode2026\\AdventOfCode2026\\Ressources\\Input\\";
+
         static void Main(string[] args)
         {
-            Solver day;
+        Solver day;
             if (args.Length == 0)
             {
-                day = new SolverDay1("InputDay1.txt", false);
+                day = new SolverDay1(INPUTPATH, "InputDay1.txt", false);
             }
             else
             {
-                day = new SolverDay1();
+                day = new SolverDay1(INPUTPATH);
             }
             Stopwatch sw = new Stopwatch();
 

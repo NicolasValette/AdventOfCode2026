@@ -9,15 +9,15 @@ namespace AdventOfCode2026.Days
     internal class SolverDay1 : Solver
     {
         private List<string> _values = new List<string>();
-        public SolverDay1(string inputFile = "TestInput.txt", bool verbose = true)
+        public SolverDay1(string path, string inputFile = "TestInput.txt", bool verbose = true)
         {
             _verbose = verbose;
-            ReadInputFile(inputFile);
+            ReadInputFile(path, inputFile);
         }
-        public void ReadInputFile(string inputFile)
+        public void ReadInputFile(string path, string inputFile)
         {
             //TODO: Modif inputPath in toolbox
-            FileReader fileReader = new FileReader(inputFile);
+            FileReader fileReader = new FileReader(path, inputFile);
             _values = fileReader.ReadAndSplitInto2DList();
             fileReader.Close();
         }
