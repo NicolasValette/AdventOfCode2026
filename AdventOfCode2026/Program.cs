@@ -11,7 +11,7 @@ namespace AdventOfCode2025
             Solver day;
             if (args.Length == 0)
             {
-                day = new SolverDay1("InputDay9.txt", false);
+                day = new SolverDay1("InputDay1.txt", false);
             }
             else
             {

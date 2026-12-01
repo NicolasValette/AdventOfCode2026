@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "AdventOfCode2026": {
+      "commandName": "Project"
+    },
+    "AoCTest": {
+      "commandName": "Project",
+      "commandLineArgs": "test"
+    }
+  }
+}

@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../Toolbox/Toolbox/Toolbox.csproj" />
+  <Project Path="../Toolbox/Toolbox/Toolbox.csproj" Id="ece7859c-4b42-45eb-b835-a44564172f71" />
   <Project Path="AdventOfCode2026/AdventOfCode2026.csproj" />
 </Solution>
