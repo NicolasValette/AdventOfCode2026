@@ -31,5 +31,11 @@ namespace AdventOfCode2026.Days
             }
             return sol;
         }
+
+        public override long GetSolution2Star()
+        {
+            Waypoints waypoints = new Waypoints(0);
+            return waypoints.RearrangeDistance(_values);
+        }
     }
 }
