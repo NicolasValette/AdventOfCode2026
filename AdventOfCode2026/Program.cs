@@ -13,15 +13,16 @@ namespace AdventOfCode2025
         Solver day;
             if (args.Length == 0)
             {
-                day = new SolverDay1(INPUTPATH, "InputDay1.txt", false);
+                day = new SolverDay2(INPUTPATH, "InputDay2.txt", false);
             }
             else
             {
-                day = new SolverDay1(INPUTPATH);
+                day = new SolverDay2(INPUTPATH);
             }
             Stopwatch sw = new Stopwatch();
 
             #region Solution 1 étoile
+            Console.WriteLine("###" + day.GetType().Name + "###");
             Console.WriteLine("####################");
             Console.WriteLine("Resolution 1 étoiles");
             sw.Start();

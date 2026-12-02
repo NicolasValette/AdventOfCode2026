@@ -16,7 +16,6 @@ namespace AdventOfCode2026.Days
         }
         public void ReadInputFile(string path, string inputFile)
         {
-            //TODO: Modif inputPath in toolbox
             FileReader fileReader = new FileReader(path, inputFile);
             _values = fileReader.ReadAndSplitInto2DList();
             fileReader.Close();
