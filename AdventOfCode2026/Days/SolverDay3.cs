@@ -62,47 +62,33 @@ namespace AdventOfCode2026.Days
         public override long GetSolution2Star()
         {
             long solution = 0;
+            List <(Coord2D<int>, Coord2D<int>)> _diagList = new();
             foreach (var a in _trees)
             {
-                var possibleTrees = _trees.Where(t => t != a && t.X > a.X || t.Y > a.Y).ToList();
+                var possibleTrees = _trees.Where(t => t != a && t.X >= a.X && t.Y >= a.Y).ToList();
                 foreach (var c in possibleTrees)
                 {
                     //longueur de la diagonale
                     var dist = Coord2D<int>.Distance(a, c);
                     //b
-                    new Coord2D<int>(((a.X + c.X) / 2) - ((a.Y - c.Y) / 2), 2);
-
-
-                }
-            }
-            return solution;
-        }
-        public long GetSolution2Starold()
-        {
-            long solution = 0;
-            foreach (var tree in _trees)
-            {
-                var possibleTrees = _trees.Where(t => t != tree && t.X > tree.X || t.Y > tree.Y).ToList();
-                foreach (var possibleTree in possibleTrees)
-                {
-
-                    var dist = Coord2D<int>.Distance(tree, possibleTree);
-
-                    //var listTrees = _trees.Where((t => Coord2D<int>.Distance(tree, t) == dist || Coord2D<int>.Distance(possibleTree, t) == dist)).ToList();
-                    var thirdTree = _trees.FirstOrDefault((t => (Coord2D<int>.Distance(tree, t) == dist || Coord2D<int>.Distance(possibleTree, t) == dist)
-                                                                && t.X > tree.X && t.Y > tree.Y
-                                                                && t != tree && t != possibleTree));
-                    if (thirdTree is not null)
+                    var b = new Coord2D<int>((int)Math.Round(((a.X + c.X) / 2f) - ((a.Y - c.Y) / 2f)), (int)Math.Round(((a.Y + c.Y) / 2f) + ((a.X - c.X) / 2f)));
+                    var bf = new Coord2D<float>(((a.X + c.X) / 2f) - ((a.Y - c.Y) / 2f), ((a.Y + c.Y) / 2f) + ((a.X - c.X) / 2f));
+                    
+                    //d
+                    var d = new Coord2D<int>((int)Math.Round(((a.X + c.X) / 2f) + ((a.Y - c.Y) / 2f)), (int)Math.Round(((a.Y + c.Y) / 2f) - ((a.X - c.X) / 2f)));
+                    var df = new Coord2D<float>(((a.X + c.X) / 2f) + ((a.Y - c.Y) / 2f), ((a.Y + c.Y) / 2f) - ((a.X - c.X) / 2f));
+                    if (float.IsInteger(bf.X) && float.IsInteger(bf.Y) && float.IsInteger(df.X) && float.IsInteger(df.Y) && _trees.Contains(b) && _trees.Contains(d))
                     {
-                        Coord2D<int> fourthTree = new Coord2D<int>(tree.X + thirdTree.X - possibleTree.X, tree.Y + thirdTree.Y - possibleTree.Y);
-                        Coord2D<int> fourthTree2 = new Coord2D<int>(thirdTree.X + possibleTree.X - tree.X, thirdTree.Y + possibleTree.Y - tree.Y);
-                        if (_trees.Contains(fourthTree) && Coord2D<int>.Distance(tree, thirdTree) == Coord2D<int>.Distance(possibleTree, fourthTree))
+                        if (_diagList.Contains((a, c)) || _diagList.Contains((c, a))|| _diagList.Contains((b,d)) || _diagList.Contains((d,b)))
                         {
-                            Console.WriteLine($"Trees : {tree} - {possibleTree} - {thirdTree} - {fourthTree} ");
-                            solution++;
+                            continue;
                         }
+                        _diagList.Add((a, c));
+                        _diagList.Add((c, a));
+                        _diagList.Add((b, d));
+                        _diagList.Add((d, b));
+                        solution++;
                     }
-
                 }
             }
             return solution;
