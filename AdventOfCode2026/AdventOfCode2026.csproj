@@ -11,4 +11,8 @@
     <ProjectReference Include="..\..\Toolbox\Toolbox\Toolbox.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Days\Day3\" />
+  </ItemGroup>
+
 </Project>
