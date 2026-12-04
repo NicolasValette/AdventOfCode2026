@@ -5,3 +5,5 @@ Day 1: Dusty Shed => 2/2
 Day 2: Fulminating Farmland => 2/2
 
 Day 3: Foggy Forest => 2/2
+
+Day 4: Perilous Pier => 2/2
