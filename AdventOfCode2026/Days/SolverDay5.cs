@@ -100,12 +100,32 @@ namespace AdventOfCode2026.Days
                         long value3 = value2;
                         strb.Append(_instructions[k].ToString());
                         value3 = _instructions[k].Execute(value3);
-                        if (results.Add(value3))
+                        if (results.Add(value3) && _verbose)
                             Console.WriteLine($"{value3}: {_instructions[i]}{_instructions[j]}{_instructions[k]}");
                     }
                 }
             }
+            
             return results.Sum();
+        }
+        private void PushButton(long value, ref HashSet<long> memset)
+        {
+
+            for (int i = 0; i < _instructions.Count; i++)
+            {
+                long newvalue = _instructions[i].Execute(value);
+                if (newvalue > 9999)
+                    continue;
+
+                if (memset.Add(newvalue))
+                    PushButton(newvalue, ref memset);
+            }
+        }
+        public override long GetSolution2Star()
+        {
+            HashSet<long> memset = new();
+            PushButton(0, ref memset);
+            return memset.Sum();
         }
     }
 }

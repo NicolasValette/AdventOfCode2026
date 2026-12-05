@@ -8,4 +8,4 @@ Day 3: Foggy Forest => 2/2
 
 Day 4: Perilous Pier => 2/2
 
-Day 5: Rhythmic Factory => 1/2
+Day 5: Rhythmic Factory => 2/2
