@@ -13,11 +13,11 @@ namespace AdventOfCode2025
         Solver day;
             if (args.Length == 0)
             {
-                day = new SolverDay6(INPUTPATH, "InputDay6.txt", false);
+                day = new SolverDay7(INPUTPATH, "InputDay7.txt", false);
             }
             else
             {
-                day = new SolverDay6(INPUTPATH);
+                day = new SolverDay7(INPUTPATH);
             }
             Stopwatch sw = new Stopwatch();
 
