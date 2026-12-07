@@ -4,19 +4,23 @@ using System.Globalization;
 using Toolbox.AdventOfCode;
 using Toolbox.Datas;
 using Toolbox.Utilities;
+using LinearEquation = AdventOfCode2026.Days.Day7.LinearEquation;
 
 
 namespace AdventOfCode2026.Days
 {
     internal class SolverDay7 : Solver
     {
-        Dictionary<string, PositionInstruction> _instructions;
-        string _relativeFromX;
+        private Dictionary<string, PositionInstruction> _instructions;
+        private List<PositionInstruction> _instructionsList;
+        private string _relativeFromX;
         public SolverDay7(string path, string inputFile = "TestInput.txt", bool verbose = true)
         {
             _verbose = verbose;
             _instructions = new Dictionary<string, PositionInstruction>();
+            _instructionsList = new List<PositionInstruction>();
             ReadInputFile(path, inputFile);
+            _relativeFromX = string.Empty;
         }
         public void ReadInputFile(string path, string inputFile)
         {
@@ -32,6 +36,7 @@ namespace AdventOfCode2026.Days
                     var coorstr = str[1].Substring(3).Split(',');
                     var pos = new PositionValue(str[0].Trim(), int.Parse(coorstr[0].Trim()), int.Parse(coorstr[1].Trim()));
                     _instructions[str[0].Trim()] =  pos;
+                    _instructionsList.Add(pos);
                 }
                 //the line describe between position
                 else if (str[1].Trim().StartsWith("between"))
@@ -39,6 +44,7 @@ namespace AdventOfCode2026.Days
                     var between = str[1].Substring(8).Split("and");
                     var bet = new BetweenPosition(str[0].Trim(), between[0].Trim(), between[1].Trim());
                     _instructions.TryAdd(str[0].Trim(), bet);
+                    _instructionsList.Add(bet);
                 }
                 //the line describe relative position
                 else
@@ -54,6 +60,7 @@ namespace AdventOfCode2026.Days
                     int valueB = int.Parse(value[1].Trim().Substring(1)) * bsign;
                     var rel = new RelativePosition(str[0].Trim(), relativeLabel.Trim(), valueA, valueB);
                     _instructions.TryAdd(str[0].Trim(), rel);
+                    _instructionsList.Add(rel);
                     
                     if (relativeLabel.Trim() =="X")
                     {
@@ -98,7 +105,31 @@ namespace AdventOfCode2026.Days
         }
         public override long GetSolution2Star()
         {
-           
+            // Tu utilises EXACTEMENT ta classe EquationSystemBuilder
+            var builder = new EquationSystemBuilder();
+
+            List<LinearEquation> equationsX = builder.BuildEquations(_instructionsList, Axis.X);
+            List<LinearEquation> equationsY = builder.BuildEquations(_instructionsList, Axis.Y);
+
+            Rational[,] matrixX = builder.ToAugmentedMatrix(equationsX);
+            Rational[,] matrixY = builder.ToAugmentedMatrix(equationsY);
+
+
+            if (!builder.TryGetVariableIndex("X", out int colX))
+                throw new InvalidOperationException("Le point 'X' n'apparaît dans aucune instruction.");
+
+
+
+            // 3. Résout uniquement la colonne correspondant à "X"
+            Rational exactX = MatrixSolver.SolveForColumn(matrixX, builder.VariableCount, colX);
+            Rational exactY = MatrixSolver.SolveForColumn(matrixY, builder.VariableCount, colX);
+
+            // 4. Convertit en coordonnées entières
+            long finalX = exactX.ToInt64Exact();
+            long finalY = exactY.ToInt64Exact();
+
+            Console.WriteLine($"Coordonnée de X : ({finalX}, {finalY})");
+
             return base.GetSolution2Star();
         }
     }

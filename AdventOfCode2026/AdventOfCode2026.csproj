@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <Folder Include="Days\Day3\" />
+    <Folder Include="Days\Day7\NewFolder\" />
   </ItemGroup>
 
 </Project>
