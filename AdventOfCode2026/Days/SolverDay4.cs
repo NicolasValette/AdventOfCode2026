@@ -1,5 +1,4 @@
 ﻿using Toolbox.AdventOfCode;
-using Toolbox.Datas;
 using Toolbox.Utilities;
 
 namespace AdventOfCode2026.Days
@@ -48,7 +47,7 @@ namespace AdventOfCode2026.Days
                 Console.WriteLine($"Pattern found for {input} : {new string(instructions)}");
             return instructions.Length;
         }
-        public override long GetSolution1Star()
+        public override string GetSolution1Star()
         {
             long solution = 0;
             foreach (string value in _values)
@@ -63,9 +62,9 @@ namespace AdventOfCode2026.Days
                     }
                 }
             }
-            return solution;
+            return solution.ToString();
         }
-        public override long GetSolution2Star()
+        public override string GetSolution2Star()
         {
             long solution = 0;
             var str = string.Join("", _values);
@@ -75,10 +74,10 @@ namespace AdventOfCode2026.Days
                 int length = FindPattern(str, patternLength);
                 if (length != -1)
                 {
-                    return length;
+                    return length.ToString();
                 }
             }
-            return -1;
+            return base.GetSolution2Star();
         }
     }
 }

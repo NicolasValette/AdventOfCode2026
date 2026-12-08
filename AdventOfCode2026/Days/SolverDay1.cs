@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Toolbox.AdventOfCode;
+﻿using Toolbox.AdventOfCode;
 using Toolbox.Utilities;
 
 namespace AdventOfCode2026.Days
@@ -21,7 +18,7 @@ namespace AdventOfCode2026.Days
             fileReader.Close();
         }
 
-        public override long GetSolution1Star()
+        public override string GetSolution1Star()
         {
             long sol, max1, max2, max3 = 0;
             int[] count = new int[1000];
@@ -36,9 +33,9 @@ namespace AdventOfCode2026.Days
             count[max3] = 0;
             sol = max1 * max2 * max3;
             Console.WriteLine($"Max1 : {max1} Max2 : {max2} Max3 : {max3}");
-            return sol;
+            return sol.ToString();
         }
-        public override long GetSolution2Star()
+        public override string GetSolution2Star()
         {
             long sol, min1, min2, min3 = 0;
             int[] count = new int[1000];
@@ -52,7 +49,7 @@ namespace AdventOfCode2026.Days
             sol = min1 * min2 * min3;
 
             Console.WriteLine($"Min1 : {min1} Min2 : {min2} Min3 : {min3}");
-            return sol;
+            return sol.ToString();
         }
     }
 

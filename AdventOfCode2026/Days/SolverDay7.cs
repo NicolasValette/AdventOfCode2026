@@ -1,6 +1,4 @@
-﻿using AdventOfCode2026.Days.Day5;
-using AdventOfCode2026.Days.Day7;
-using System.Globalization;
+﻿using AdventOfCode2026.Days.Day7;
 using Toolbox.AdventOfCode;
 using Toolbox.Datas;
 using Toolbox.Utilities;
@@ -98,12 +96,11 @@ namespace AdventOfCode2026.Days
             }
             throw new Exception("Invalid element in instruction Dictionnary");
         }
-        public override long GetSolution1Star()
+        public override string GetSolution1Star()
         {
-            Console.WriteLine(FindCoord("SHOVEL"));
-            return base.GetSolution1Star();
+            return FindCoord("SHOVEL").ToString();
         }
-        public override long GetSolution2Star()
+        public override string GetSolution2Star()
         {
             // Tu utilises EXACTEMENT ta classe EquationSystemBuilder
             var builder = new EquationSystemBuilder();
@@ -130,7 +127,7 @@ namespace AdventOfCode2026.Days
 
             Console.WriteLine($"Coordonnée de X : ({finalX}, {finalY})");
 
-            return base.GetSolution2Star();
+            return $"{finalX}, {finalY}";
         }
     }
 }

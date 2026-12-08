@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
-using Toolbox.AdventOfCode;
+﻿using Toolbox.AdventOfCode;
 using Toolbox.Datas;
 using Toolbox.Utilities;
 
@@ -56,11 +52,11 @@ namespace AdventOfCode2026.Days
             }
             return -1;
         }
-        public override long GetSolution1Star()
+        public override string GetSolution1Star()
         {
             int center = FindCenter();
 
-            return center;
+            return center.ToString();
         }
         public List<(int x, int y)> FindCoordinate(int point, int gridSize)
         {
@@ -90,7 +86,7 @@ namespace AdventOfCode2026.Days
             }
             return candidates;
         }
-        public override long GetSolution2Star()
+        public override string GetSolution2Star()
         {
             var perim = _grid.Nodes.Count(x => _grid.GetNeighbours(x.Value).Count <= 3);
             int sideLength = perim / 4; // 40 ici
@@ -197,6 +193,7 @@ namespace AdventOfCode2026.Days
                             if (ok3 && ok4)
                             {
                                 Console.WriteLine($"2026 : ({x},{y})");
+                                return $"{x},{y}";
                             }
                         }
                     }

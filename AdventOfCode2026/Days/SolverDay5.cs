@@ -81,7 +81,7 @@ namespace AdventOfCode2026.Days
             }
             fileReader.Close();
         }
-        public override long GetSolution1Star()
+        public override string GetSolution1Star()
         {
             HashSet<long> results = new HashSet<long>();
             for (int i = 0; i < _instructions.Count; i++)
@@ -106,7 +106,7 @@ namespace AdventOfCode2026.Days
                 }
             }
             
-            return results.Sum();
+            return results.Sum().ToString();
         }
         private void PushButton(long value, ref HashSet<long> memset)
         {
@@ -121,11 +121,11 @@ namespace AdventOfCode2026.Days
                     PushButton(newvalue, ref memset);
             }
         }
-        public override long GetSolution2Star()
+        public override string GetSolution2Star()
         {
             HashSet<long> memset = new();
             PushButton(0, ref memset);
-            return memset.Sum();
+            return memset.Sum().ToString();
         }
     }
 }

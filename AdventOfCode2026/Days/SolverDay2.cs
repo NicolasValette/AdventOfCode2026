@@ -19,7 +19,7 @@ namespace AdventOfCode2026.Days
             fileReader.Close();
         }
 
-        public override long GetSolution1Star()
+        public override string GetSolution1Star()
         {
             long sol = 0;
             int currentPosition = 0;
@@ -29,13 +29,13 @@ namespace AdventOfCode2026.Days
                 sol += waypoints.GoNextPosition(_values[currentPosition]);
                 currentPosition++;
             }
-            return sol;
+            return sol.ToString();
         }
 
-        public override long GetSolution2Star()
+        public override string GetSolution2Star()
         {
             Waypoints waypoints = new Waypoints(0);
-            return waypoints.RearrangeDistance(_values);
+            return waypoints.RearrangeDistance(_values).ToString();
         }
     }
 }

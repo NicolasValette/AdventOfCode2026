@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Toolbox.AdventOfCode;
+﻿using Toolbox.AdventOfCode;
 using Toolbox.Datas;
 using Toolbox.Utilities;
 
@@ -39,7 +36,7 @@ namespace AdventOfCode2026.Days
             }
             fileReader.Close();
         }
-        public override long GetSolution1Star()
+        public override string GetSolution1Star()
         {
             long solution = 0;
             foreach (var tree in _trees)
@@ -57,9 +54,9 @@ namespace AdventOfCode2026.Days
                     }
                 }
             }
-            return solution;
+            return solution.ToString();
         }
-        public override long GetSolution2Star()
+        public override string GetSolution2Star()
         {
             long solution = 0;
             List <(Coord2D<int>, Coord2D<int>)> _diagList = new();
@@ -91,7 +88,7 @@ namespace AdventOfCode2026.Days
                     }
                 }
             }
-            return solution;
+            return solution.ToString();
         }
     }
 }

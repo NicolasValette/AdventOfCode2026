@@ -26,7 +26,7 @@ namespace AdventOfCode2025
             Console.WriteLine("####################");
             Console.WriteLine("Resolution 1 étoiles");
             sw.Start();
-            long solution = day.GetSolution1Star();
+            string solution = day.GetSolution1Star();
             sw.Stop();
 
             Console.WriteLine("solution : " + solution);
@@ -41,7 +41,7 @@ namespace AdventOfCode2025
             Console.WriteLine("####################");
             Console.WriteLine("Resolution 2 étoiles");
             sw.Start();
-            long solution2 = day.GetSolution2Star();
+            string solution2 = day.GetSolution2Star();
             sw.Stop();
 
             Console.WriteLine("solution : " + solution2);
