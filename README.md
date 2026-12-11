@@ -19,3 +19,5 @@ Day 8: Word Pass => 1/2
 Day 9: Peaceful Parlor => 0/2
 
 Day 10: Icy Expanse => 1/2
+
+Day 11: Sprawling Warehouse => 1/2
